@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Token Maxxers Helpline — 1-800-NO-TOKENS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Landing / Hero -->
+  <div id="landing">
+    <div class="hotline-badge">24/7 HELPLINE</div>
+    <h1>TOKEN MAXXERS<br><span class="help">.help</span></h1>
+    <p class="tagline">A support line for developers who can't stop prompting.</p>
+
+    <div class="phone-number">
+      <span class="blink">&#9742;</span> 1-800-NO-TOKENS
+    </div>
+
+    <div class="stats-ticker">
+      <div class="stat">
+        <span class="stat-number" id="calls-today">2,847</span>
+        <span class="stat-label">Developers helped today</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="tokens-saved">14.2M</span>
+        <span class="stat-label">Tokens saved from being wasted</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">0</span>
+        <span class="stat-label">Developers who actually closed their terminal</span>
+      </div>
+    </div>
+
+    <div class="cta-buttons">
+      <button id="btn-chat" onclick="startChat()">
+        <span class="btn-icon">&#128172;</span> Talk to a Therapist
+      </button>
+      <button id="btn-call" onclick="startCall()">
+        <span class="btn-icon">&#9742;</span> Call the Hotline
+      </button>
+    </div>
+
+    <div class="warning-signs">
+      <h2>Warning Signs You May Be a Token Addict</h2>
+      <ul>
+        <li>You ask Claude to write commit messages for code Claude wrote</li>
+        <li>Your API bill is higher than your rent</li>
+        <li>You've said "just one more prompt" more than 10 times today</li>
+        <li>You've forgotten how to write a for loop without autocomplete</li>
+        <li>You refer to your context window as "our shared memories"</li>
+        <li>You've asked an AI to explain code that an AI wrote that was reviewed by an AI</li>
+        <li>You get nervous when you see "remaining tokens: low"</li>
+        <li>You've considered taking out a loan to cover your Anthropic invoice</li>
+      </ul>
+    </div>
+
+    <div class="testimonials">
+      <h2>Recovery Stories</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <p>"I used to spend 500k tokens a day. Now I only use 499k. Baby steps."</p>
+          <cite>— Anonymous, Day 1 of Recovery</cite>
+        </div>
+        <div class="testimonial">
+          <p>"My therapist told me to touch grass. I asked Claude what grass was. I'm not doing well."</p>
+          <cite>— @tokenmaxxer2024</cite>
+        </div>
+        <div class="testimonial">
+          <p>"I wrote a function BY HAND today. It was 3 lines. It took 45 minutes. I cried. But I did it."</p>
+          <cite>— Recovering Senior Engineer</cite>
+        </div>
+        <div class="testimonial">
+          <p>"I realized I had a problem when I asked Claude to write an apology to my wife for spending too much time with Claude."</p>
+          <cite>— Dave, Software Architect</cite>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Token Maxxers Anonymous. All tokens reserved (and then immediately burned).</p>
+      <p class="footer-small">This is a joke. But your token addiction might not be. Please prompt responsibly.</p>
+    </footer>
+  </div>
+
+  <!-- Chat Interface -->
+  <div id="chat-view" class="hidden">
+    <div class="chat-header">
+      <button class="back-btn" onclick="goBack()">&#8592; Back</button>
+      <div class="chat-header-info">
+        <div class="therapist-status"><span class="status-dot"></span> Dr. Token is in</div>
+        <div class="therapist-subtitle">Licensed Token Addiction Counselor</div>
+      </div>
+      <div class="token-meter">
+        <span class="token-icon">&#x1F525;</span>
+        <span id="token-count">0</span> tokens burned
+      </div>
+    </div>
+    <div id="chat-messages">
+      <!-- messages go here -->
+    </div>
+    <div class="chat-input-area">
+      <div class="irony-notice">Note: every message you send here burns tokens. The irony is part of the therapy.</div>
+      <form id="chat-form" onsubmit="sendMessage(event)">
+        <input type="text" id="chat-input" placeholder="Tell Dr. Token what's troubling you..." autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Call Interface -->
+  <div id="call-view" class="hidden">
+    <div class="phone-screen">
+      <div id="call-state-ringing" class="call-state">
+        <div class="caller-avatar">&#129782;</div>
+        <div class="caller-name">Dr. Token</div>
+        <div class="caller-title">Token Addiction Specialist</div>
+        <div class="call-status">Calling...</div>
+        <div class="ring-animation">
+          <div class="ring ring1"></div>
+          <div class="ring ring2"></div>
+          <div class="ring ring3"></div>
+        </div>
+        <div class="call-actions">
+          <button class="call-btn decline" onclick="goBack()">&#128532; Hang Up</button>
+          <button class="call-btn answer" onclick="answerCall()">&#9742; Answer</button>
+        </div>
+      </div>
+      <div id="call-state-active" class="call-state hidden">
+        <div class="caller-avatar">&#129782;</div>
+        <div class="caller-name">Dr. Token</div>
+        <div class="call-timer" id="call-timer">00:00</div>
+        <div class="call-transcript" id="call-transcript"></div>
+        <div class="call-actions">
+          <button class="call-btn decline" onclick="endCall()">&#128532; End Call</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

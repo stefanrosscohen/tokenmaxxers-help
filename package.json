@@ -1,0 +1,15 @@
+{
+  "name": "tokenmaxxers-help",
+  "version": "1.0.0",
+  "description": "A therapy hotline for developers addicted to burning tokens. 1-800-NO-TOKENS.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["tokens", "therapy", "claude", "ai", "humor"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
